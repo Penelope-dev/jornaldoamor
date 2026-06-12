@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornal do Amor • Edição Especial</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="newspaper">
+        <!-- Cabeçalho do Jornal -->
+        <header class="newspaper-header">
+            <div class="header-top">
+                <div class="edition-info">
+                    <span>EDIÇÃO ESPECIAL</span>
+                    <span>ANO I • Nº 001</span>
+                </div>
+                <div class="header-date" id="currentDate"></div>
+            </div>
+            <div class="header-main">
+                <h1 class="newspaper-title">JORNAL DO <span>AMOR</span></h1>
+                <p class="newspaper-subtitle">O periódico que celebra o sentimento mais bonito do mundo</p>
+            </div>
+            <div class="header-divider"></div>
+            <div class="header-motto">
+                <i class="fas fa-heart"></i> "O amor é a única coisa que cresce à medida que se reparte" — Antoine de Saint-Exupéry <i class="fas fa-heart"></i>
+            </div>
+            <div class="header-divider"></div>
+        </header>
+
+        <!-- Grid Principal do Jornal -->
+        <div class="newspaper-grid">
+            <!-- Coluna Esquerda - Manchetes Principais -->
+            <div class="main-column">
+                <article class="headline-article">
+                    <div class="headline-badge">ÚLTIMAS NOTÍCIAS</div>
+                    <h2 class="headline-title">Amor é declarado o sentimento mais poderoso do mundo</h2>
+                    <div class="headline-meta">
+                        <span><i class="far fa-user"></i> Por Redação Jornal do Amor</span>
+                        <span><i class="far fa-clock"></i> 2 horas atrás</span>
+                        <span><i class="far fa-comment"></i> 142 comentários</span>
+                    </div>
+                    <div class="headline-image">
+                        <img src="imgs/caj.jpeg" alt="Casal feliz">
+                        <div class="image-caption">Estudos mostram que o amor transforma vidas diariamente | Foto: Arquivo Jornal do Amor</div>
+                    </div>
+                    <p class="headline-text">Em uma descoberta que surpreendeu o mundo, pesquisadores confirmam o que os apaixonados já sabiam: o amor é capaz de transformar vidas, curar feridas e iluminar os dias mais escuros. O sentimento, que não tem cor, idade ou fronteiras, continua sendo a força motriz por trás das maiores histórias já contadas pela humanidade...</p>
+                    <button class="read-more-btn" onclick="window.showNotification('Lendo matéria completa... 💕')">LEIA A MATÉRIA COMPLETA →</button>
+                </article>
+
+                <div class="secondary-news">
+                    <div class="news-card">
+                        <img src="imgs/bpdn.jpeg" alt="Encontro romântico">
+                        <div class="news-content">
+                            <h3>Casais revelam segredos para relacionamentos duradouros</h3>
+                            <p>Pesquisa entrevistou 100 casais que estão juntos há mais de 50 anos e revela os segredos do amor eterno.</p>
+                            <span class="news-tag">REPORTAGEM ESPECIAL</span>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <img src="imgs/" alt="Cartas de amor">
+                        <div class="news-content">
+                            <h3>Cartas de amor resistem ao tempo e à tecnologia</h3>
+                            <p>Especialistas afirmam que a arte de escrever cartas de amor está voltando com força total.</p>
+                            <span class="news-tag">CULTURA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna do Meio - Seção de Declarações -->
+            <div class="declarations-column">
+                <div class="section-header">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <h2>MURAL DE DECLARAÇÕES</h2>
+                    <i class="fas fa-feather-alt"></i>
+                </div>
+                <p class="section-subtitle">Espaço aberto para você declarar seu amor ❤️</p>
+                
+                <form id="declarationForm" class="declaration-form">
+                    <input type="hidden" id="declarationId">
+                    <div class="form-group">
+                        <input type="text" id="authorName" placeholder="Seu nome" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="lovedOne" placeholder="Para quem?" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="declarationText" rows="4" placeholder="Sua declaração de amor... 💌" required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <select id="declarationType" required>
+                            <option value="">Tipo</option>
+                            <option value="romance">💕 Romântica</option>
+                            <option value="poesia">📝 Poesia</option>
+                            <option value="carta">✉️ Carta</option>
+                        </select>
+                        <input type="text" id="declarationLocation" placeholder="Cidade">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Publicar</button>
+                        <button type="button" id="cancelDeclareBtn" class="btn-cancel">Cancelar</button>
+                    </div>
+                </form>
+
+                <div id="connectionStatus" class="connection-status">
+                    <i class="fas fa-circle"></i> Conectando...
+                </div>
+
+                <div class="export-import-buttons">
+                    <button id="exportBtn" class="btn-export"><i class="fas fa-download"></i> Exportar</button>
+                    <button id="importBtn" class="btn-import"><i class="fas fa-upload"></i> Importar</button>
+                    <input type="file" id="importFile" accept=".json" style="display: none;">
+                </div>
+
+                <div class="declarations-list">
+                    <div class="list-header">
+                        <h3><i class="fas fa-newspaper"></i> Declarações</h3>
+                        <span id="declarationsCount" class="count-badge">0</span>
+                        <button id="clearDeclarationsBtn" class="clear-btn"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                    <div id="declarationsContainer" class="declarations-container">
+                        <div class="loading-spinner">Carregando... 💕</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna Direita - Sidebar -->
+            <aside class="sidebar-column">
+                <div class="sidebar-card counter-card">
+                    <h3><i class="fas fa-hourglass-half"></i> CONTADOR DE AMOR</h3>
+                    <div class="counter">
+                        <div class="counter-item"><span id="days" class="counter-number">0</span><span>Dias</span></div>
+                        <div class="counter-item"><span id="hours" class="counter-number">0</span><span>Horas</span></div>
+                        <div class="counter-item"><span id="minutes" class="counter-number">0</span><span>Min</span></div>
+                        <div class="counter-item"><span id="seconds" class="counter-number">0</span><span>Seg</span></div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card quotes-card">
+                    <h3><i class="fas fa-quote-left"></i> CITAÇÃO DO DIA</h3>
+                    <p id="dailyQuote" class="quote-text">Carregando...</p>
+                    <div class="quote-controls">
+                        <button id="newQuoteBtn" class="quote-btn">Nova ↻</button>
+                        <button id="addQuoteBtn" class="quote-btn add-quote"><i class="fas fa-plus"></i> Add</button>
+                    </div>
+                </div>
+
+                <div class="sidebar-card quotes-list-card">
+                    <h3><i class="fas fa-list"></i> CITAÇÕES</h3>
+                    <div id="quotesList" class="quotes-list">Carregando...</div>
+                    <button id="manageQuotesBtn" class="manage-quotes-btn">Gerenciar</button>
+                </div>
+
+                <div class="sidebar-card classifieds-card">
+                    <h3><i class="fas fa-ad"></i> CLASSIFICADOS</h3>
+                    <div class="classified-item"><i class="fas fa-guitar"></i><div><strong>Procuro violão</strong><p>Aulas de violão romântico</p></div></div>
+                    <div class="classified-item"><i class="fas fa-book"></i><div><strong>Clube do Livro</strong><p>Leituras românticas</p></div></div>
+                    <div class="classified-item"><i class="fas fa-camera"></i><div><strong>Ensaio de Casal</strong><p>50% desconto</p></div></div>
+                </div>
+
+                <div class="sidebar-card subscribe-card">
+                    <h3><i class="fas fa-envelope"></i> NEWSLETTER</h3>
+                    <p>Receba novidades no e-mail</p>
+                    <div class="subscribe-form">
+                        <input type="email" id="newsletterEmail" placeholder="seu@email.com">
+                        <button id="subscribeBtn" class="subscribe-btn">Assinar</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Segunda Página - Enquete -->
+        <div class="second-page">
+            <div class="section-header">
+                <i class="fas fa-chart-line"></i>
+                <h2>ENQUETE: O QUE O AMOR SIGNIFICA PARA VOCÊ?</h2>
+            </div>
+            <div class="poll-container">
+                <div class="poll-options">
+                    <label class="poll-option"><input type="radio" name="poll" value="Tudo na minha vida"><span>Tudo na minha vida ❤️</span></label>
+                    <label class="poll-option"><input type="radio" name="poll" value="Um presente diário"><span>Um presente diário 🎁</span></label>
+                    <label class="poll-option"><input type="radio" name="poll" value="A razão do meu sorriso"><span>A razão do meu sorriso 😊</span></label>
+                    <label class="poll-option"><input type="radio" name="poll" value="Uma jornada incrível"><span>Uma jornada incrível 🌟</span></label>
+                </div>
+                <button id="voteBtn" class="vote-btn">VOTAR</button>
+                <div id="pollResults" class="poll-results" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Modal de Citações -->
+        <div id="quotesModal" class="modal">
+            <div class="modal-content newspaper-modal modal-large">
+                <div class="modal-header">
+                    <h3>Gerenciar Citações</h3>
+                    <button class="modal-close-btn" onclick="window.closeQuotesModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="add-quote-form">
+                        <h4>Adicionar Citação</h4>
+                        <textarea id="newQuoteText" rows="2" placeholder="Digite a citação..."></textarea>
+                        <input type="text" id="newQuoteAuthor" placeholder="Autor">
+                        <button id="saveNewQuoteBtn" class="btn-submit">Adicionar</button>
+                    </div>
+                    <div id="quotesManagementList" class="quotes-management-list">Carregando...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Notificação -->
+        <div id="notificationModal" class="modal">
+            <div class="modal-content newspaper-modal">
+                <i class="fas fa-heart modal-icon"></i>
+                <p id="notificationMessage"></p>
+                <button onclick="window.closeNotificationModal()" class="modal-close">Fechar</button>
+            </div>
+        </div>
+
+        <footer class="newspaper-footer">
+            <div class="footer-divider"></div>
+            <div class="footer-content">
+                <div class="footer-column"><h4>JORNAL DO AMOR</h4><p>Espalhando amor todos os dias</p></div>
+                <div class="footer-column"><h4>CONTATO</h4><p>amor@jornaldoamor.com</p></div>
+                <div class="footer-column"><h4>REDAÇÃO</h4><p>Jornalistas apaixonados</p></div>
+            </div>
+            <div class="footer-bottom"><p>© 2024 Jornal do Amor</p></div>
+        </footer>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
